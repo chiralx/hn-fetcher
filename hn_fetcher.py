@@ -8,11 +8,12 @@ def get_top_hn_stories(num_stories=5):
 
     stories = []
     for story_id in story_ids[:num_stories]:
-        story_url = f'https://hacker-news.firebaseio.com/v值0/item/{story_id}.json?print=pretty'
+        story_url = f'https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty'
         story_response = requests.get(story_url)
         story_data = story_response.json()
         stories.append({
-            'title': story_data['title'],
+            'id': story_id,
+        'title': story_data['title'],
             'url': story_data['url'],
             'points': story_data.get('score', 0),
             'author': story_data.get('by', 'Anonymous')
